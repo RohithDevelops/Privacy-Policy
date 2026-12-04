@@ -144,7 +144,7 @@
         <header>
           <h1>Privacy Policy: Enhanced Screen Capture</h1>
         </header>
-        <p class="updated">Last updated: October 2, 2026</p>
+        <p class="updated">Last updated: December 5, 2026</p>
 
         <p>
           Enhanced Screen Capture is a browser extension for taking screenshots, recording your screen, and annotating
@@ -162,8 +162,14 @@
           <li>
             <strong>Screenshots and recordings</strong> you take are stored in your browser's local storage (IndexedDB) so
             they appear in the extension's History page. They never leave your device unless you choose to download, copy
-            or share them yourself. Only the most recent captures are kept (50 by default, adjustable in Settings), and you
-            can delete any or all of them at any time from the History page.
+            or share them yourself. Only the most recent captures are kept (50 by default, up to 2 GB in total; both
+            adjustable in Settings, and the oldest are removed first), and you can delete any or all of them at any time
+            from the History page.
+          </li>
+          <li>
+            <strong>Recordings in progress</strong> are saved to the same local storage piece by piece while you record, so
+            a crash doesn't lose them. If a recording is interrupted, its pieces stay on your device until you recover or
+            discard it from the extension's popup.
           </li>
           <li><strong>Annotations</strong> you add in the editor are stored locally with the capture.</li>
           <li>
@@ -177,16 +183,16 @@
         <p>
           When you start a capture, the extension temporarily reads the page's layout (scroll size and positions of sticky
           or fixed elements) to stitch a full-page image. It also temporarily adjusts the page's styling so sticky headers
-          don't repeat, then restores everything afterwards. Page content is not stored or transmitted, except as the image
-          you asked for.
+          don't repeat, then restores everything afterwards. While you record, it shows a countdown and recording
+          controls on the page. Page content is not stored or transmitted, except as the image or recording you asked for.
         </p>
 
         <h2>Microphone, tab audio and screen</h2>
         <p>
           The microphone, tab audio and screen are accessed only while you are recording, and only after you start a
           recording. Chrome shows its own indicators and prompts whenever these are in use. Audio and video go straight
-          into the recording file on your device. Noise cancellation runs entirely on your device; no audio is sent
-          anywhere.
+          into the recording file on your device. Noise cancellation runs entirely on your device: its AI model is
+          bundled inside the extension and is never downloaded, and no audio is sent anywhere.
         </p>
 
         <h2>Permissions</h2>
@@ -205,7 +211,7 @@
               </tr>
               <tr>
                 <td><code>scripting</code></td>
-                <td>Show the area-selection overlay and scroll the page to build full-page captures</td>
+                <td>Show the area-selection overlay, scroll the page to build full-page captures, and show the recording countdown and controls on the page</td>
               </tr>
               <tr>
                 <td><code>tabCapture</code></td>
@@ -213,7 +219,7 @@
               </tr>
               <tr>
                 <td><code>offscreen</code></td>
-                <td>Run the tab recorder in the background while you keep using the page</td>
+                <td>Run the tab, screen and window recorder (and its noise cancellation) in the background while you keep using the page</td>
               </tr>
               <tr>
                 <td><code>downloads</code></td>
